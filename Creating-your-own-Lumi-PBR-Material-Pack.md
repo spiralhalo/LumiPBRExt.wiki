@@ -61,7 +61,7 @@ You may also include Lumi PBR Ext materials directly. Lumi PBR Ext materials are
 
 # Making your very own Material
 
-Creating Lumi PBR Material is the same as creating material for Canvas, with a few additions:
+Creating Lumi PBR Material is the same as [creating material for Canvas](https://github.com/grondag/canvas/wiki), with a few additions:
 
 ## Vertex Shader
 
