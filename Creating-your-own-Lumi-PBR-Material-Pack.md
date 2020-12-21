@@ -61,6 +61,14 @@ You may also include Lumi PBR Ext materials directly. Lumi PBR Ext materials are
 
 # Making your very own Material
 
+> ### Disambiguation (before we begin)
+> 
+> "Include" refers to physically including files inside a resource pack.
+>
+> `#include` is a glsl directive for logically including a glsl file content inside another glsl file, an action also known as "linking".
+>
+> Confusing, I know..
+
 Creating Lumi PBR Material is the same as [creating material for Canvas](https://github.com/grondag/canvas/wiki), with a few additions:
 
 ## Vertex Shader
@@ -133,7 +141,7 @@ void frx_startFragment(inout frx_FragmentData data)
 
 ### Lumi PBR Bump Contex API
 
-A shader file located in `lumi:shaders/lib/bump_context.glsl`. DO NOT INCLUDE THIS FILE INSIDE YOUR FRAGMENT SHADER.
+A shader file located in `lumi:shaders/lib/bump_context.glsl`. DO NOT LINK THIS FILE INSIDE YOUR FRAGMENT SHADER.
 
 Instead, this file is included in Lumi PBR Ext to tell Lumi PBR (shader) that a resource pack is requesting bump map generation.
 
@@ -151,7 +159,9 @@ If your resource pack requires bump map generation *without* requiring Lumi PBR 
 #define LUMI_BUMP_MINERALS
 ```
 
-Removing `#define LUMI_BUMP_DEFAULT` will disable bump for non-mineral materials in Lumi PBR Ext (behavior of LumiPBRExt-lite). Removing `#define LUMI_BUMP_MINERALS` will disable bump for mineral materials in Lumi PBR Ext. The ideal situation is to have your resourec pack defining all three and have the user put LumiPBRExt above your resource pack. This mechanism isn't very well thought out :/
+Removing `#define LUMI_BUMP_DEFAULT` will disable bump for non-mineral materials in Lumi PBR Ext (behavior of LumiPBRExt-lite). Removing `#define LUMI_BUMP_MINERALS` will disable bump for mineral materials in Lumi PBR Ext. The ideal situation is to have your resource pack defining all three and have the user put LumiPBRExt above your resource pack. This mechanism isn't very well thought out :/
+
+**edit: Lumi PBR Ext with configurable context is in the making. For now, please include this file as-is without modification.**
 
 ### Lumi PBR Bump Generation
 
