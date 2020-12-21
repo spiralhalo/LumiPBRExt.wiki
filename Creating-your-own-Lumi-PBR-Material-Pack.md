@@ -61,13 +61,18 @@ You may also include Lumi PBR Ext materials directly. Lumi PBR Ext materials are
 
 # Making your very own Material
 
-> ### Disambiguation (before we begin)
-> 
+> ### Before we begin
+> #### Disambiguation
 > "Include" refers to physically including files inside a resource pack.
 >
 > `#include` is a glsl directive for logically including a glsl file content inside another glsl file, an action also known as "linking".
 >
 > Confusing, I know..
+>
+> #### Pack Id
+> Please put your material files inside your own pack id. The "lumi" pack id is reserved for Lumi Lights shader and material usage. Even if you decided to include Lumi libraries (`lumi:shaders/lib/*`) inside your own resource pack, you should put them in a separate path and link accordingly to prevent overlap with future version of Lumi libraries.
+>
+> An exception goes to `lumi:shaders/lib/bump_context.glsl` which needs to be in that specific position in order to be recognized by Lumi Lights. See Lumi Bump Context API section below for more information.
 
 Creating Lumi PBR Material is the same as [creating material for Canvas](https://github.com/grondag/canvas/wiki), with a few additions:
 
