@@ -122,7 +122,6 @@ void frx_startFragment(inout frx_FragmentData data)
   pbr_roughness = 0.5;
 #endif
 #ifdef LUMI_BUMP
-#ifdef LUMI_BUMP_DEFAULT
   vec2 uvN = frx_var0.xy;
   vec2 uvT = frx_var0.zw;
   vec2 uvB = frx_var1.xy;
@@ -130,14 +129,12 @@ void frx_startFragment(inout frx_FragmentData data)
     frxs_spriteAltas, data.vertexNormal * frx_normalModelMatrix(),
     uvN, uvT, uvB);
 #endif
-#endif
 }
 ```
 
 ### Explanation
 - `#ifdef LUMI_PBR` required so your material don't crash the renderer when Lumi PBR is not present.
 - `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi PBR is not present.
-- `#ifdef LUMI_BUMP_DEFAULT` is part of Lumi PBR Ext, see "bump libraries" below for details. 
 - `pbr_metallic` set 0.0 for non-metal and 1.0 for metals.
 - `pbr_roughness` material roughness. Should set 0.05 for smoothest material as 0.0 causes weird behavior.
 - `bump_normal(...)` built-in bump map generation, see "bump libraries" below for details.
@@ -148,34 +145,33 @@ void frx_startFragment(inout frx_FragmentData data)
 
 A shader file located in `lumi:shaders/lib/bump_context.glsl`. DO NOT LINK THIS FILE INSIDE YOUR FRAGMENT SHADER.
 
-Instead, this file is included in Lumi PBR Ext to tell Lumi PBR (shader) that a resource pack is requesting bump map generation.
-
-If your resource pack requires bump map generation *without* requiring Lumi PBR Ext to be present at the same time, please create a `/assets/lumi/shaders/lib/bump_context.glsl` file inside your resource pack. The content of this file is as follows:
+Lumi PBR Ext already contained this file, but you need to include it if you are making an independent resource pack. The content of this file is as follows:
 
 ```
-/* LUMI LIGHTS INTERNAL CONTEXTS 
- ********************************************************/
-/* Lumi Bump API functions only exist if this is defined.*/
 #define LUMI_BUMP
-
-/* LUMI PBR EXT CONTEXTS 
- ********************************************************/
-#define LUMI_BUMP_DEFAULT
-#define LUMI_BUMP_MINERALS
 ```
 
-Removing `#define LUMI_BUMP_DEFAULT` will disable bump for non-mineral materials in Lumi PBR Ext (behavior of LumiPBRExt-lite). Removing `#define LUMI_BUMP_MINERALS` will disable bump for mineral materials in Lumi PBR Ext. The ideal situation is to have your resource pack defining all three and have the user put LumiPBRExt above your resource pack. This mechanism isn't very well thought out :/
-
-**edit: Lumi PBR Ext with configurable context is in the making. For now, please include this file as-is without modification.**
+That's it. By defining `LUMI_BUMP` Lumi Lights will know that a resource pack is requesting bump generation. When Lumi Lights isn't present in the resources stack this file will not be loaded and your pack will be able to work without crashing the renderer provided that you wrap any
 
 ### Lumi PBR Bump Generation
 
-- `vec3 bump_normal(sampler2D tex, vec3 normal, vec2 uvn, vec2 uvt, vec2 uvb)`: generates bump map based on luminance of texel (higher luminance means higher "height" of that texel).
+One bump generation function is available via `#include lumi:shaders/lib/bump.glsl` (included within Lumi Lights shader itself):
 
-To use: `#include lumi:shaders/lib/bump.glsl`. See example usage in "Fragment Shader" section above.
+`vec3 bump_normal(sampler2D tex, vec3 normal, vec2 uvn, vec2 uvt, vec2 uvb)`
 
-Available with default distribution of Lumi PBR.
+> This function is only available in the fragment shader as of Lumi Lights v0.6 and PBR Ext v0.4
+
+This function generates bump map based on luminance of texel (higher luminance means higher "height" of that texel).
+Inputs:
+* tex: the texture atlas which can be grabbed as the variable `frx_spriteAltas` via `#include frex:shaders/api/sampler.glsl`
+* normal: the microfacet normal, practically just fragData.vertexNormal
+* uvn, uvt, uvb: the texcoords within the texture atlas, supplied by Lumi Lights as uvN, uvT, and uvB in the vertex shader. To transport them into the fragment shader you need to put them inside varyings in the `endVertex()` function of your material vertex shader (see example in "Vertex Shader" section).
+
+
+Example usage of this function can be seen in "Fragment Shader" section above.
 
 ### Lumi PBR Ext Bump Generation
 
-Lumi PBR Ext has several custom bump map generations available at the [lib](https://github.com/spiralhalo/LumiPBRExt/tree/master/assets/lumi/shaders/lib) folder. These are available under [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html). You can link (`#include`) to these files without copying them if your resource pack depends on Lumi PBR Ext.
+Lumi PBR Ext has several custom bump map generations available at the [lib](https://github.com/spiralhalo/LumiPBRExt/tree/master/assets/lumi/shaders/lib) folder. You can link (`#include`) to these files if your resource pack depends on Lumi PBR Ext, or copy them into your resource pack (available under [LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html) license).
+
+**Lumi PBR Ext libraries make use of Lumi Lights internal functions which may depend on specific version(s) of Lumi Lights. This will be announced in each release of Lumi PBR Ext.**
