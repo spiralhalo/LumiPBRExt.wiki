@@ -141,7 +141,7 @@ void frx_startFragment(inout frx_FragmentData data)
 
 ## Lumi Bump Libraries
 
-### Lumi PBR Bump Contex API
+### Lumi PBR Bump Context API
 
 A shader file located in `lumi:shaders/lib/bump_context.glsl`. DO NOT LINK THIS FILE INSIDE YOUR FRAGMENT SHADER.
 
