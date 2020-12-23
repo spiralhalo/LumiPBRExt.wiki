@@ -101,9 +101,9 @@ void frx_endVertex(inout frx_VertexData data) {
 
 ### Explanation
 
-- `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi PBR is not present.
+- `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi Lights is not present.
 - `bump_resolution` resolution of the bump. **Lower means higher resolution**. `1.0` for 16x, `0.5` for 32x, etc. Advanced: This number is relative to the actual texture resolution. Some textures such as entity texture might require lower number by default regardless of how they appear in game due to larger texture atlas.
-- `frx_var?.?? = uv?` these lines are mandatory and used by the bump generation in the fragment shader. Advanced: `frx_var0` through `frx_var3` are built-in frex `varyings`. If you plan to use these for other purpose you need to create your own `varyings` for Lumi PBR. Grondag recommends authors to exhaust all built-in varyings before creating their own.
+- `frx_var?.?? = uv?` these lines are mandatory and used by the bump generation in the fragment shader. Advanced: You can also create your own varyings. Grondag recommends shader authors to exhaust all built-in varyings before creating their own.
 
 ## Fragment Shader
 
@@ -133,15 +133,15 @@ void frx_startFragment(inout frx_FragmentData data)
 ```
 
 ### Explanation
-- `#ifdef LUMI_PBR` required so your material don't crash the renderer when Lumi PBR is not present.
-- `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi PBR is not present.
+- `#ifdef LUMI_PBR` required so your material don't crash the renderer when Lumi Lights is not present.
+- `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi Lights is not present.
 - `pbr_metallic` set 0.0 for non-metal and 1.0 for metals.
 - `pbr_roughness` material roughness. Should set 0.05 for smoothest material as 0.0 causes weird behavior.
 - `bump_normal(...)` built-in bump map generation, see "bump libraries" below for details.
 
 ## Lumi Bump Libraries
 
-### Lumi PBR Bump Context API
+### Lumi Lights Bump Context API
 
 A shader file located in `lumi:shaders/lib/bump_context.glsl`. DO NOT LINK THIS FILE INSIDE YOUR FRAGMENT SHADER.
 
@@ -153,7 +153,7 @@ Lumi PBR Ext already contained this file, but you need to include it if you are 
 
 That's it. By defining `LUMI_BUMP` Lumi Lights will know that a resource pack is requesting bump generation. When Lumi Lights isn't present in the resources stack this file will not be loaded and your pack will be able to work without crashing the renderer provided that you wrap any
 
-### Lumi PBR Bump Generation
+### Lumi Lights Bump Generation
 
 One bump generation function is available via `#include lumi:shaders/lib/bump.glsl` (included within Lumi Lights shader itself):
 
