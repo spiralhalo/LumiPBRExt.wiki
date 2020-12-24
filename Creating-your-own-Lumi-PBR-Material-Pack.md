@@ -76,6 +76,12 @@ You may also include Lumi PBR Ext materials directly. Lumi PBR Ext materials are
 
 Creating Lumi PBR Material is the same as [creating material for Canvas](https://github.com/grondag/canvas/wiki), with a few additions:
 
+## Directives
+
+`#ifdef LUMI_PBRX` (Lumi Lights v0.7+) surround pbr variables with this.
+`#ifdef LUMI_PBR` (Lumi Lights v0.1-v0.6) surround pbr variables with this. (deprecated)
+`#ifdef LUMI_BUMP` surround bump library functions and bump generation codes with this.
+
 ## Vertex Shader
 
 **Required only if you want bump generation**
@@ -117,7 +123,7 @@ Example code
 
 void frx_startFragment(inout frx_FragmentData data) 
 {
-#ifdef LUMI_PBR
+#ifdef LUMI_PBRX
   pbr_metallic = 1.0;
   pbr_roughness = 0.5;
 #endif
@@ -133,7 +139,7 @@ void frx_startFragment(inout frx_FragmentData data)
 ```
 
 ### Explanation
-- `#ifdef LUMI_PBR` required so your material don't crash the renderer when Lumi Lights is not present.
+- `#ifdef LUMI_PBRX` required so your material don't crash the renderer when Lumi Lights is not present.
 - `#ifdef LUMI_BUMP` required so your material don't crash the renderer when Lumi Lights is not present.
 - `pbr_metallic` set 0.0 for non-metal and 1.0 for metals.
 - `pbr_roughness` material roughness. Should set 0.05 for smoothest material as 0.0 causes weird behavior.
