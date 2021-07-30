@@ -1,3 +1,5 @@
+# Note: very outdated. Most namespace have changed (lumi -> lumiext) and a few materials are missing. The best use for this guide is to help interpret Lumi PBR Ext code. Don't use any code sample verbatim.
+
 # Making your own Material Map
 
 Unless you need to include Lumi PBR Ext materials directly in your resource pack (see the bottom of this section for details), creating material maps is much easier than creating materials. [Look at the examples to get started](https://github.com/spiralhalo/LumiPBRExt/tree/master/assets/minecraft/materialmaps).
