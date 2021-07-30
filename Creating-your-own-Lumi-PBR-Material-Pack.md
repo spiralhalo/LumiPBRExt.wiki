@@ -1,4 +1,4 @@
-# Note: very outdated. Most namespace have changed (lumi -> lumiext) and a few materials are missing. The best use for this guide is to help interpret Lumi PBR Ext code. Don't use any code sample verbatim.
+## Note: very outdated. Most namespace have changed (lumi -> lumiext) and a few materials are missing. The best use for this guide is to help interpret Lumi PBR Ext code. Don't use any code sample verbatim. (2021/7/30)
 
 # Making your own Material Map
 
